@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "mirrorsms": {
+      "type": "http",
+      "url": "https://mirrorsms.com/mcp"
+    }
+  }
+}

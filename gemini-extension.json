@@ -1,0 +1,11 @@
+{
+  "name": "mirrorsms",
+  "version": "1.1.0",
+  "description": "Read SMS and verification codes from your own phone, and set up SMS forwarding to email, Telegram or webhooks.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "mirrorsms": {
+      "httpUrl": "https://mirrorsms.com/mcp"
+    }
+  }
+}

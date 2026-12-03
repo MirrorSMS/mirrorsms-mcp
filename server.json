@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.mirrorsms/mcp",
+  "title": "MirrorSMS",
+  "description": "Read SMS and verification codes from your own phone, and set up SMS forwarding, via OAuth.",
+  "repository": {
+    "url": "https://github.com/zakiso/mirrorsms-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://mirrorsms.com",
+  "version": "1.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mirrorsms.com/mcp"
+    }
+  ]
+}
