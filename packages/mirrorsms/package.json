@@ -53,10 +53,10 @@
   "homepage": "https://mirrorsms.com/docs/api",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zakiso/mirrorsms-mcp.git",
+    "url": "git+https://github.com/MirrorSMS/mirrorsms-mcp.git",
     "directory": "packages/mirrorsms"
   },
   "bugs": {
-    "url": "https://github.com/zakiso/mirrorsms-mcp/issues"
+    "url": "https://github.com/MirrorSMS/mirrorsms-mcp/issues"
   }
 }

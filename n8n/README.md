@@ -107,7 +107,7 @@ Built with `@n8n/node-cli` and tested with n8n 2.x. Requires n8n 1.0 or newer.
 - [MirrorSMS REST API documentation](https://mirrorsms.com/docs/api)
 - [MirrorSMS privacy policy](https://mirrorsms.com/privacy)
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
-- [Issues](https://github.com/zakiso/mirrorsms-mcp/issues)
+- [Issues](https://github.com/MirrorSMS/mirrorsms-mcp/issues)
 
 ## License
 

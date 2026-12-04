@@ -9,7 +9,7 @@ It uses the read-only MirrorSMS REST API with an API key. It cannot send SMS or 
 ### HACS (recommended)
 
 1. In Home Assistant open **HACS**, search for **MirrorSMS** and download it.
-   - Until it is listed in HACS by default: **HACS → ⋮ → Custom repositories**, add `https://github.com/zakiso/mirrorsms-mcp` with type **Integration**, then download **MirrorSMS**.
+   - Until it is listed in HACS by default: **HACS → ⋮ → Custom repositories**, add `https://github.com/MirrorSMS/mirrorsms-mcp` with type **Integration**, then download **MirrorSMS**.
 2. Restart Home Assistant.
 
 ### Manual
@@ -110,4 +110,4 @@ Messages hidden because your plan's monthly forwarding limit is used up are not 
 - **No new SMS show up**: check that your phone still forwards (its *Last seen* sensor should move when an SMS arrives). The API reference is at https://mirrorsms.com/docs/api.
 - **Diagnostics**: Settings → Devices & services → MirrorSMS → ⋮ → Download diagnostics. The API key and SMS contents are redacted.
 
-Report problems at https://github.com/zakiso/mirrorsms-mcp/issues.
+Report problems at https://github.com/MirrorSMS/mirrorsms-mcp/issues.

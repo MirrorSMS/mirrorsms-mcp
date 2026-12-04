@@ -13,7 +13,7 @@ export class MirrorSmsApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/mirrorsms.svg', dark: 'file:../icons/mirrorsms.dark.svg' };
 
-	documentationUrl = 'https://github.com/zakiso/mirrorsms-mcp/tree/main/n8n#credentials';
+	documentationUrl = 'https://github.com/MirrorSMS/mirrorsms-mcp/tree/main/n8n#credentials';
 
 	properties: INodeProperties[] = [
 		{

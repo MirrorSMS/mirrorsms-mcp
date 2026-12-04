@@ -15,7 +15,7 @@ Your phone connects to MirrorSMS once, with the Android app or an iPhone Shortcu
 Install:
 
 ```
-/plugin install mirrorsms --marketplace zakiso/mirrorsms-mcp
+/plugin install mirrorsms --marketplace MirrorSMS/mirrorsms-mcp
 ```
 
 Privacy: read-only by default; no tool sends or deletes SMS. Messages are kept 7 days by default.

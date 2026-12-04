@@ -4,7 +4,7 @@
   "description": "Read SMS and one-time verification codes from your own phone through the MirrorSMS MCP server, and let Claude finish sign-ins that need a texted code.",
   "author": { "name": "MirrorSMS", "email": "privacy@mirrorsms.com", "url": "https://mirrorsms.com" },
   "homepage": "https://mirrorsms.com/en/ai-agents",
-  "repository": "https://github.com/zakiso/mirrorsms-mcp",
+  "repository": "https://github.com/MirrorSMS/mirrorsms-mcp",
   "license": "MIT",
   "keywords": ["sms", "otp", "verification-code", "2fa", "mcp"]
 }

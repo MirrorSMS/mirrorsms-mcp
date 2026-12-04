@@ -62,7 +62,7 @@ SETUP
 3. Paste it into the extension popup. Done.
 
 Privacy policy: https://mirrorsms.com/privacy
-Source code: https://github.com/zakiso/mirrorsms-mcp/tree/main/browser-extension
+Source code: https://github.com/MirrorSMS/mirrorsms-mcp/tree/main/browser-extension
 ```
 
 ## 详细描述（中文，Edge/Chrome 中文商店页用）
@@ -137,7 +137,7 @@ https://mirrorsms.com/privacy
 ## Support / homepage
 
 - Homepage: https://mirrorsms.com
-- Support URL: https://github.com/zakiso/mirrorsms-mcp/issues
+- Support URL: https://github.com/MirrorSMS/mirrorsms-mcp/issues
 - Contact email: privacy@mirrorsms.com
 
 ## Notes for reviewers (test account)

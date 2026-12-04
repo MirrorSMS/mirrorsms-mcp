@@ -4,7 +4,7 @@
   "title": "MirrorSMS",
   "description": "Read SMS and verification codes from your own phone, and set up SMS forwarding, via OAuth.",
   "repository": {
-    "url": "https://github.com/zakiso/mirrorsms-mcp",
+    "url": "https://github.com/MirrorSMS/mirrorsms-mcp",
     "source": "github"
   },
   "websiteUrl": "https://mirrorsms.com",
