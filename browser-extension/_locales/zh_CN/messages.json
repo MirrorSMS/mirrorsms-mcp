@@ -1,0 +1,182 @@
+{
+  "extName": {
+    "message": "MirrorSMS – 验证码自动填充"
+  },
+  "extDescription": {
+    "message": "把手机收到的短信验证码一键填入任意网站。短信同步到 MirrorSMS，点一下即可填入验证码。"
+  },
+  "actionTitle": {
+    "message": "MirrorSMS – 最新验证码"
+  },
+  "commandFill": {
+    "message": "填入最新验证码"
+  },
+  "menuFill": {
+    "message": "填入 MirrorSMS 验证码"
+  },
+  "latestCode": {
+    "message": "最新验证码"
+  },
+  "recentMessages": {
+    "message": "最近短信"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "copied": {
+    "message": "已复制"
+  },
+  "fillInPage": {
+    "message": "填入页面"
+  },
+  "filled": {
+    "message": "已填入"
+  },
+  "noCodeYet": {
+    "message": "最近没有验证码"
+  },
+  "noMessages": {
+    "message": "还没有短信。手机收到的短信会显示在这里。"
+  },
+  "waitingLive": {
+    "message": "正在等待新短信…"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "setupTitle": {
+    "message": "连接你的 MirrorSMS 账号"
+  },
+  "setupStep1": {
+    "message": "在 MirrorSMS 控制台创建一个只读 API Key。"
+  },
+  "setupStep2": {
+    "message": "粘贴到这里："
+  },
+  "getApiKey": {
+    "message": "获取 API Key"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saving": {
+    "message": "正在验证…"
+  },
+  "errInvalidKey": {
+    "message": "API Key 无效或已被删除，请在控制台重新创建。"
+  },
+  "errQuota": {
+    "message": "今日 API 调用额度已用完，明天再试或升级套餐。"
+  },
+  "errRateLimited": {
+    "message": "请求太频繁，稍后自动重试。"
+  },
+  "errNetwork": {
+    "message": "连不上 MirrorSMS，请检查网络。"
+  },
+  "errGeneric": {
+    "message": "出错了：$1"
+  },
+  "errNoPage": {
+    "message": "MirrorSMS 无法在此页面填入验证码。"
+  },
+  "errNoField": {
+    "message": "页面上没找到验证码输入框。请先点一下输入框再试。"
+  },
+  "errKeyMissing": {
+    "message": "请先在 MirrorSMS 设置里填写 API Key。"
+  },
+  "gettingCode": {
+    "message": "正在获取验证码…"
+  },
+  "waitingForSms": {
+    "message": "正在等待短信…（最多 50 秒）"
+  },
+  "noCodeArrived": {
+    "message": "没有收到验证码，点击重试。"
+  },
+  "filledCode": {
+    "message": "已填入 $1"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "openSettings": {
+    "message": "打开设置"
+  },
+  "badgeTitle": {
+    "message": "用 MirrorSMS 填入验证码"
+  },
+  "locked": {
+    "message": "收到新短信，但套餐本月额度已用完，短信被隐藏。到 mirrorsms.com 升级后可查看。"
+  },
+  "optTitle": {
+    "message": "MirrorSMS 设置"
+  },
+  "optApiKey": {
+    "message": "API Key"
+  },
+  "optApiKeyHelp": {
+    "message": "以 sfk_ 开头的只读 Key。只保存在本浏览器，只发送给 MirrorSMS。"
+  },
+  "optShow": {
+    "message": "显示"
+  },
+  "optHide": {
+    "message": "隐藏"
+  },
+  "optTest": {
+    "message": "测试连接"
+  },
+  "optTestOk": {
+    "message": "连接成功，账号下有 $1 台设备。"
+  },
+  "optSaved": {
+    "message": "已保存。"
+  },
+  "optAdvanced": {
+    "message": "高级"
+  },
+  "optBaseUrl": {
+    "message": "服务器地址"
+  },
+  "optBaseUrlHelp": {
+    "message": "除非你使用自建或测试服务器，否则保持 https://mirrorsms.com。其它服务器需要额外授权。"
+  },
+  "optBaseUrlDenied": {
+    "message": "未授予该服务器的权限，地址没有保存。"
+  },
+  "optBaseUrlInvalid": {
+    "message": "请输入有效的 http(s) 地址。"
+  },
+  "optReset": {
+    "message": "恢复默认"
+  },
+  "optPageSection": {
+    "message": "网页上"
+  },
+  "optInline": {
+    "message": "在所有网站的验证码输入框旁显示 MirrorSMS 按钮"
+  },
+  "optInlineHelp": {
+    "message": "需要“访问所有网站”的权限，扩展才能识别验证码输入框。只会改动验证码输入框，不会把网页内容发到任何地方。不开启时，可用工具栏按钮、快捷键或右键菜单填入。"
+  },
+  "optAutoWait": {
+    "message": "检测到验证码输入框时，自动等待短信并填入"
+  },
+  "optAutoWaitHelp": {
+    "message": "只会填入输入框出现之后收到的验证码。需要先开启上一项。"
+  },
+  "optShortcut": {
+    "message": "快捷键"
+  },
+  "optShortcutHelp": {
+    "message": "默认 Alt+Shift+M。可在 chrome://extensions/shortcuts 修改（Firefox：about:addons → 齿轮 → 管理扩展快捷键）。"
+  },
+  "optPrivacy": {
+    "message": "隐私政策"
+  },
+  "justNow": {
+    "message": "刚刚"
+  }
+}

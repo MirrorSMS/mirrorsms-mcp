@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>MirrorSMS</title>
+  <link rel="icon" href="../icons/icon-32.png" />
+  <link rel="stylesheet" href="../lib/ui.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon-48.png" width="36" height="36" alt="" />
+      <h1 data-i18n="optTitle"></h1>
+    </header>
+
+    <section>
+      <label for="apiKey" class="title" data-i18n="optApiKey"></label>
+      <div class="row">
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sfk_…" />
+        <button id="toggleKey" class="secondary" type="button" data-i18n="optShow"></button>
+      </div>
+      <p class="help"><span data-i18n="optApiKeyHelp"></span> <a id="getKey" target="_blank" rel="noopener" data-i18n="getApiKey"></a></p>
+      <div class="row">
+        <button id="save" class="primary" type="button" data-i18n="save"></button>
+        <button id="test" class="secondary" type="button" data-i18n="optTest"></button>
+        <span id="result" role="status"></span>
+      </div>
+    </section>
+
+    <section>
+      <div class="title" data-i18n="optPageSection"></div>
+      <label class="check"><input id="inline" type="checkbox" /> <span data-i18n="optInline"></span></label>
+      <p class="help indent" data-i18n="optInlineHelp"></p>
+      <label class="check"><input id="autoWait" type="checkbox" /> <span data-i18n="optAutoWait"></span></label>
+      <p class="help indent" data-i18n="optAutoWaitHelp"></p>
+    </section>
+
+    <section>
+      <div class="title" data-i18n="optShortcut"></div>
+      <p class="help"><kbd id="shortcut">Alt+Shift+M</kbd> <span data-i18n="optShortcutHelp"></span></p>
+    </section>
+
+    <details>
+      <summary data-i18n="optAdvanced"></summary>
+      <section>
+        <label for="baseUrl" class="title" data-i18n="optBaseUrl"></label>
+        <div class="row">
+          <input id="baseUrl" type="url" spellcheck="false" placeholder="https://mirrorsms.com" />
+          <button id="resetUrl" class="secondary" type="button" data-i18n="optReset"></button>
+        </div>
+        <p class="help" data-i18n="optBaseUrlHelp"></p>
+      </section>
+    </details>
+
+    <footer><a id="privacy" target="_blank" rel="noopener" data-i18n="optPrivacy"></a> · <a href="https://mirrorsms.com/docs/api" target="_blank" rel="noopener">API docs</a> · <span id="version"></span></footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

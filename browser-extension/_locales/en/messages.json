@@ -1,0 +1,183 @@
+{
+  "extName": {
+    "message": "MirrorSMS – Verification Code Autofill",
+    "description": "Store name, keep ≤ 45 chars"
+  },
+  "extDescription": {
+    "message": "Fill SMS verification codes from your phone into any website. Your texts are mirrored to MirrorSMS; one click fills the code."
+  },
+  "actionTitle": {
+    "message": "MirrorSMS – latest verification code"
+  },
+  "commandFill": {
+    "message": "Fill the latest verification code"
+  },
+  "menuFill": {
+    "message": "Fill MirrorSMS verification code"
+  },
+  "latestCode": {
+    "message": "Latest code"
+  },
+  "recentMessages": {
+    "message": "Recent messages"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "fillInPage": {
+    "message": "Fill in page"
+  },
+  "filled": {
+    "message": "Filled"
+  },
+  "noCodeYet": {
+    "message": "No recent verification code"
+  },
+  "noMessages": {
+    "message": "No messages yet. Texts received on your phone will appear here."
+  },
+  "waitingLive": {
+    "message": "Listening for new SMS…"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "setupTitle": {
+    "message": "Connect your MirrorSMS account"
+  },
+  "setupStep1": {
+    "message": "Create a read-only API key in the MirrorSMS console."
+  },
+  "setupStep2": {
+    "message": "Paste it here:"
+  },
+  "getApiKey": {
+    "message": "Get an API key"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saving": {
+    "message": "Checking…"
+  },
+  "errInvalidKey": {
+    "message": "This API key is invalid or was deleted. Create a new one in the console."
+  },
+  "errQuota": {
+    "message": "Daily API limit reached. Try again tomorrow or upgrade your plan."
+  },
+  "errRateLimited": {
+    "message": "Too many requests. Retrying shortly."
+  },
+  "errNetwork": {
+    "message": "Can’t reach MirrorSMS. Check your connection."
+  },
+  "errGeneric": {
+    "message": "Something went wrong: $1"
+  },
+  "errNoPage": {
+    "message": "MirrorSMS can’t fill codes on this page."
+  },
+  "errNoField": {
+    "message": "No verification code field found on this page. Click into the field and try again."
+  },
+  "errKeyMissing": {
+    "message": "Add your API key in MirrorSMS settings first."
+  },
+  "gettingCode": {
+    "message": "Getting code…"
+  },
+  "waitingForSms": {
+    "message": "Waiting for the SMS… (up to 50 s)"
+  },
+  "noCodeArrived": {
+    "message": "No code arrived. Click to try again."
+  },
+  "filledCode": {
+    "message": "Filled $1"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "openSettings": {
+    "message": "Open settings"
+  },
+  "badgeTitle": {
+    "message": "Fill verification code from MirrorSMS"
+  },
+  "locked": {
+    "message": "A new SMS arrived but is hidden because your plan’s monthly limit is used up. Upgrade at mirrorsms.com to see it."
+  },
+  "optTitle": {
+    "message": "MirrorSMS settings"
+  },
+  "optApiKey": {
+    "message": "API key"
+  },
+  "optApiKeyHelp": {
+    "message": "Read-only key that starts with sfk_. It is stored only in this browser and sent only to MirrorSMS."
+  },
+  "optShow": {
+    "message": "Show"
+  },
+  "optHide": {
+    "message": "Hide"
+  },
+  "optTest": {
+    "message": "Test connection"
+  },
+  "optTestOk": {
+    "message": "Connected. $1 device(s) on this account."
+  },
+  "optSaved": {
+    "message": "Saved."
+  },
+  "optAdvanced": {
+    "message": "Advanced"
+  },
+  "optBaseUrl": {
+    "message": "Server URL"
+  },
+  "optBaseUrlHelp": {
+    "message": "Leave as https://mirrorsms.com unless you run a self-hosted or test server. Other servers need an extra permission."
+  },
+  "optBaseUrlDenied": {
+    "message": "Permission for that server was not granted; the URL was not saved."
+  },
+  "optBaseUrlInvalid": {
+    "message": "Enter a valid http(s) URL."
+  },
+  "optReset": {
+    "message": "Reset"
+  },
+  "optPageSection": {
+    "message": "On web pages"
+  },
+  "optInline": {
+    "message": "Show a MirrorSMS button next to verification code fields on every website"
+  },
+  "optInlineHelp": {
+    "message": "Requires access to all websites so the extension can spot code fields. Only the code field is touched; page content is never sent anywhere. Without it, use the toolbar button, the shortcut or the right-click menu."
+  },
+  "optAutoWait": {
+    "message": "When a code field is detected, wait for the SMS and fill it automatically"
+  },
+  "optAutoWaitHelp": {
+    "message": "Only codes that arrive after the field appears are filled. Requires the option above."
+  },
+  "optShortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "optShortcutHelp": {
+    "message": "Default Alt+Shift+M. Change it at chrome://extensions/shortcuts (Firefox: about:addons → gear → Manage shortcuts)."
+  },
+  "optPrivacy": {
+    "message": "Privacy policy"
+  },
+  "justNow": {
+    "message": "just now"
+  }
+}

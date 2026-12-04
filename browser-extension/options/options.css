@@ -1,0 +1,18 @@
+body { font-size: 14px; }
+main { max-width: 640px; margin: 0 auto; padding: 32px 24px 48px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+h1 { font-size: 22px; margin: 0; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+details section { margin-top: 10px; }
+.title { display: block; font-weight: 600; margin-bottom: 8px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row + .help, .help + .row { margin-top: 10px; }
+.help { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+.help.indent { margin: 2px 0 12px 26px; }
+label.check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+label.check input { margin-top: 3px; accent-color: var(--green); width: 16px; height: 16px; }
+label.check.disabled { opacity: .5; cursor: default; }
+#result { font-size: 13px; }
+summary { cursor: pointer; color: var(--muted); margin: 6px 2px; }
+kbd { background: #222; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font: 12px ui-monospace, Menlo, monospace; color: var(--text); }
+footer { color: var(--muted); font-size: 12px; margin-top: 24px; text-align: center; }

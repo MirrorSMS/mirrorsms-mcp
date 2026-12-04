@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Manual test page for the MirrorSMS extension (not shipped). Serve it over http, e.g.
+     `npx http-server browser-extension/test -p 8765`, then open http://localhost:8765/otp-test.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Acme – Verify your phone</title>
+  <style>
+    body { font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; margin: 0; color: #1d2433; }
+    .wrap { max-width: 420px; margin: 70px auto; background: #fff; border-radius: 14px; padding: 32px 34px; box-shadow: 0 10px 40px rgba(20,30,60,.12); }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    p { color: #5b6577; margin: 0 0 22px; font-size: 14px; }
+    label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+    input { font: inherit; padding: 11px 12px; border: 1px solid #ccd2dc; border-radius: 8px; width: 100%; box-sizing: border-box; }
+    .split { display: flex; gap: 8px; }
+    .split input { width: 46px; height: 52px; text-align: center; font-size: 22px; padding: 0; }
+    button.go { margin-top: 20px; width: 100%; padding: 12px; background: #3451d1; color: #fff; border: 0; border-radius: 8px; font: 600 15px inherit; }
+    .logo { font-weight: 800; color: #3451d1; margin-bottom: 20px; letter-spacing: .5px; }
+    section { margin-top: 26px; }
+    #log { font: 12px ui-monospace, monospace; color: #5b6577; margin-top: 14px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">ACME</div>
+    <h1>Verify your phone</h1>
+    <p>We sent a 6-digit code to +1 555-0100.</p>
+    <form id="single" onsubmit="return false">
+      <label for="otp">Verification code</label>
+      <input id="otp" name="otp" autocomplete="one-time-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" />
+      <button class="go">Verify</button>
+    </form>
+    <section id="splitSection">
+      <label>Or enter it digit by digit</label>
+      <div class="split" id="split">
+        <input maxlength="1" inputmode="numeric" aria-label="Digit 1" /><input maxlength="1" inputmode="numeric" aria-label="Digit 2" /><input maxlength="1" inputmode="numeric" aria-label="Digit 3" /><input maxlength="1" inputmode="numeric" aria-label="Digit 4" /><input maxlength="1" inputmode="numeric" aria-label="Digit 5" /><input maxlength="1" inputmode="numeric" aria-label="Digit 6" />
+      </div>
+    </section>
+    <section>
+      <label for="email">Email (must NOT be detected)</label>
+      <input id="email" name="email" type="email" />
+      <label for="zip" style="margin-top:10px">ZIP code (must NOT be detected)</label>
+      <input id="zip" name="zip" />
+    </section>
+    <div id="log"></div>
+  </div>
+  <script>
+    const log = (s) => (document.getElementById("log").textContent += s + "\n");
+    document.getElementById("otp").addEventListener("input", (e) => log("input #otp = " + e.target.value));
+    document.getElementById("otp").addEventListener("change", (e) => log("change #otp = " + e.target.value));
+    document.getElementById("split").addEventListener("input", () =>
+      log("split = " + [...document.querySelectorAll("#split input")].map((i) => i.value || "_").join(""))
+    );
+  </script>
+</body>
+</html>
