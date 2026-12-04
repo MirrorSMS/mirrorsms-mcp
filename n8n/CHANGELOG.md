@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Repository moved to the MirrorSMS organization: links and provenance now point to MirrorSMS/mirrorsms-mcp.
+
 ## 0.1.1
 
 - Published from GitHub Actions with npm provenance.

@@ -1,6 +1,6 @@
 {
   "name": "mirrorsms",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Read SMS and verification codes forwarded from your phone by MirrorSMS: CLI, JS client and a local stdio MCP server for AI assistants.",
   "mcpName": "com.mirrorsms/mcp",
   "type": "module",

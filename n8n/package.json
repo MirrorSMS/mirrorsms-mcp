@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-mirrorsms",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "n8n nodes for MirrorSMS: read SMS messages and verification codes from your phone, and trigger workflows when a new SMS arrives.",
 	"license": "MIT",
 	"homepage": "https://mirrorsms.com",
