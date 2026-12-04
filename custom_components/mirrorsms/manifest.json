@@ -1,7 +1,7 @@
 {
   "domain": "mirrorsms",
   "name": "MirrorSMS",
-  "codeowners": ["@zakiso"],
+  "codeowners": ["@MirrorSMS"],
   "config_flow": true,
   "documentation": "https://github.com/MirrorSMS/mirrorsms-mcp/blob/main/docs/home-assistant.md",
   "integration_type": "service",

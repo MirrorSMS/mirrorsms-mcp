@@ -16,7 +16,7 @@ export const mirrorsms = createPiece({
   minimumSupportedRelease: '0.36.1',
   logoUrl: 'https://mirrorsms.com/assets/icon-512.png',
   categories: [PieceCategory.COMMUNICATION, PieceCategory.DEVELOPER_TOOLS],
-  authors: ['zakiso'],
+  authors: ['MirrorSMS'],
   actions: [
     getLatestCodeAction,
     listMessagesAction,
