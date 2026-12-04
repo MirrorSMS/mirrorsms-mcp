@@ -181,7 +181,9 @@
   }
 
   // ---------------------------------------------------------------- UI (shadow DOM overlay)
-  const ICON = `<svg viewBox="22 22 64 64" width="16" height="16" aria-hidden="true"><path d="M37.2,26.56L59.6,26.56C65.79,26.56 70.8,31.57 70.8,37.76L70.8,42.24L50.64,42.24Q45.07,42.24 41.14,46.18Q37.2,50.11 37.2,55.68L37.2,64.64L32.72,68L32.72,56.99C28.76,55.26 26,51.31 26,46.72L26,37.76C26,31.57 31.01,26.56 37.2,26.56Z" fill="#8a93a3"/><path d="M50.64,46.72L73.04,46.72Q76.75,46.72 79.38,49.34Q82,51.97 82,55.68L82,64.64Q82,70.51 76.62,72.86Q75.28,73.44 75.28,74.91L75.28,81.44L65.42,74.05Q64.83,73.6 64.08,73.6L50.64,73.6Q46.93,73.6 44.3,70.98Q41.68,68.35 41.68,64.64L41.68,55.68Q41.68,51.97 44.3,49.34Q46.93,46.72 50.64,46.72Z" fill="#3ddc9f"/></svg>`;
+  const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 22 64 64" width="16" height="16" aria-hidden="true"><path d="M37.2,26.56L59.6,26.56C65.79,26.56 70.8,31.57 70.8,37.76L70.8,42.24L50.64,42.24Q45.07,42.24 41.14,46.18Q37.2,50.11 37.2,55.68L37.2,64.64L32.72,68L32.72,56.99C28.76,55.26 26,51.31 26,46.72L26,37.76C26,31.57 31.01,26.56 37.2,26.56Z" fill="#8a93a3"/><path d="M50.64,46.72L73.04,46.72Q76.75,46.72 79.38,49.34Q82,51.97 82,55.68L82,64.64Q82,70.51 76.62,72.86Q75.28,73.44 75.28,74.91L75.28,81.44L65.42,74.05Q64.83,73.6 64.08,73.6L50.64,73.6Q46.93,73.6 44.3,70.98Q41.68,68.35 41.68,64.64L41.68,55.68Q41.68,51.97 44.3,49.34Q46.93,46.72 50.64,46.72Z" fill="#3ddc9f"/></svg>`;
+  // Parse the constant SVG instead of assigning innerHTML.
+  const iconNode = () => document.importNode(new DOMParser().parseFromString(ICON, "image/svg+xml").documentElement, true);
   const CSS = `
     :host{all:initial}
     .layer{position:fixed;inset:0;pointer-events:none;z-index:2147483647;font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -203,8 +205,11 @@
     if (host && host.isConnected) return layer;
     host = document.createElement("mirrorsms-overlay");
     const root = host.attachShadow({ mode: "closed" });
-    root.innerHTML = `<style>${CSS}</style><div class="layer"></div>`;
-    layer = root.querySelector(".layer");
+    const style = document.createElement("style");
+    style.textContent = CSS;
+    layer = document.createElement("div");
+    layer.className = "layer";
+    root.append(style, layer);
     document.documentElement.appendChild(host);
     return layer;
   }
@@ -271,7 +276,7 @@
     if (kind === "busy") bubble.appendChild(Object.assign(document.createElement("span"), { className: "spin" }));
     else {
       const ic = document.createElement("span");
-      ic.innerHTML = ICON;
+      ic.appendChild(iconNode());
       ic.style.display = "flex";
       bubble.appendChild(ic);
     }
@@ -405,7 +410,7 @@
         btn.type = "button";
         btn.title = t("badgeTitle");
         btn.setAttribute("aria-label", t("badgeTitle"));
-        btn.innerHTML = ICON;
+        btn.appendChild(iconNode());
         btn.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus in the field
         entry = { target, btn };
         btn.addEventListener("click", (e) => {

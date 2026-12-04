@@ -21,7 +21,7 @@ delete m.minimum_chrome_version;
 m.browser_specific_settings = {
   gecko: {
     id: "extension@mirrorsms.com",
-    strict_min_version: "128.0",
+    strict_min_version: "142.0",
     data_collection_permissions: { required: ["authenticationInfo"] },
   },
 };
