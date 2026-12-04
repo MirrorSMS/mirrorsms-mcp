@@ -1,0 +1,22 @@
+{
+  "name": "mirrorsms",
+  "owner": {
+    "name": "MirrorSMS",
+    "email": "privacy@mirrorsms.com",
+    "url": "https://mirrorsms.com"
+  },
+  "metadata": {
+    "description": "MirrorSMS for Claude Code: read the SMS and one-time verification codes your own phone receives.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "mirrorsms",
+      "source": "./plugins/mirrorsms",
+      "description": "Read SMS and one-time verification codes from your own phone (Android app or iPhone Shortcut) through the MirrorSMS MCP server, with OAuth.",
+      "category": "productivity",
+      "keywords": ["sms", "otp", "verification-code", "2fa", "mcp"],
+      "homepage": "https://mirrorsms.com/en/ai-agents"
+    }
+  ]
+}

@@ -40,7 +40,7 @@ https://mirrorsms.com/mcp
    | --- | --- |
    | Claude（网页、桌面版） | 设置 → 连接器 → 添加自定义连接器 → `https://mirrorsms.com/mcp` |
    | ChatGPT | 设置 → 应用与连接器 → 高级设置 → 打开开发者模式 → 创建 → `https://mirrorsms.com/mcp`，认证选 OAuth |
-   | Claude Code | `claude mcp add --transport http mirrorsms https://mirrorsms.com/mcp` |
+   | Claude Code | 插件（MCP 服务 + 处理登录验证码的技能）：`/plugin install mirrorsms --marketplace zakiso/mirrorsms-mcp`<br>或只加服务：`claude mcp add --transport http mirrorsms https://mirrorsms.com/mcp` |
    | Cursor | [一键安装](https://cursor.com/en/install-mcp?name=mirrorsms&config=eyJ1cmwiOiJodHRwczovL21pcnJvcnNtcy5jb20vbWNwIn0%3D)，或看 [docs/clients.md](docs/clients.md#cursor) |
    | VS Code | [一键安装](https://vscode.dev/redirect/mcp/install?name=mirrorsms&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmirrorsms.com%2Fmcp%22%7D)，或看 [docs/clients.md](docs/clients.md#vs-code) |
    | Gemini CLI | `gemini extensions install https://github.com/zakiso/mirrorsms-mcp` |

@@ -26,6 +26,14 @@ grok.com/connectors → add a custom connector → `https://mirrorsms.com/mcp`.
 
 ## Claude Code
 
+Install the plugin (the MCP server plus a skill that teaches Claude how to fetch sign-in codes):
+
+```
+/plugin install mirrorsms --marketplace zakiso/mirrorsms-mcp
+```
+
+Or add only the server:
+
 ```bash
 claude mcp add --transport http mirrorsms https://mirrorsms.com/mcp
 ```

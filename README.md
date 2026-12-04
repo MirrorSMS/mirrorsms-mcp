@@ -40,7 +40,7 @@ The server is hosted by MirrorSMS. This repository holds the documentation, clie
    | --- | --- |
    | Claude (claude.ai, desktop) | Settings → Connectors → Add custom connector → `https://mirrorsms.com/mcp` |
    | ChatGPT | Settings → Apps & Connectors → Advanced settings → Developer mode → Create → `https://mirrorsms.com/mcp`, authentication OAuth |
-   | Claude Code | `claude mcp add --transport http mirrorsms https://mirrorsms.com/mcp` |
+   | Claude Code | Plugin (MCP server + a skill for sign-in codes): `/plugin install mirrorsms --marketplace zakiso/mirrorsms-mcp`<br>or just the server: `claude mcp add --transport http mirrorsms https://mirrorsms.com/mcp` |
    | Cursor | [Install in Cursor](https://cursor.com/en/install-mcp?name=mirrorsms&config=eyJ1cmwiOiJodHRwczovL21pcnJvcnNtcy5jb20vbWNwIn0%3D) or see [docs/clients.md](docs/clients.md#cursor) |
    | VS Code | [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=mirrorsms&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmirrorsms.com%2Fmcp%22%7D) or see [docs/clients.md](docs/clients.md#vs-code) |
    | Gemini CLI | `gemini extensions install https://github.com/zakiso/mirrorsms-mcp` |
