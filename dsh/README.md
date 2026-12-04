@@ -41,9 +41,14 @@ Use the profile you run. The plugin needs the MCP manager, which the Web and Des
 
    ```yaml
    # ~/.dsh/.credentials.yaml (chmod 600)
+   version: 1
+   records:
+     # ...entries DSH wrote itself; leave them as they are
    refs:
      MIRRORSMS_API_KEY: sfk_your_api_key
    ```
+
+   Put the key in a top-level `refs:` section as a plain `NAME: value` line. Do not add it under `records:`: those keys must look like `scope/id`, and DSH refuses to start with the error `credential key "MIRRORSMS_API_KEY" must be "<scope>/<id>"`. If you see that error, move the line to `refs:`.
 
 3. Restart DSH.
 

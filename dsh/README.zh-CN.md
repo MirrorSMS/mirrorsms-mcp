@@ -41,9 +41,14 @@ dsh plugin --profile web add ./mirrorsms-mcp/dsh
 
    ```yaml
    # ~/.dsh/.credentials.yaml（chmod 600）
+   version: 1
+   records:
+     # ……DSH 自己写入的条目，保持原样
    refs:
      MIRRORSMS_API_KEY: sfk_你的_api_key
    ```
+
+   Key 要写在顶层的 `refs:` 段里，一行 `名字: 值`。不要加到 `records:` 下面：那里的键必须是 `scope/id` 形式，否则 DSH 启动失败，报错 `credential key "MIRRORSMS_API_KEY" must be "<scope>/<id>"`。遇到这个报错，把这一行挪到 `refs:` 下即可。
 
 3. 重启 DSH。
 

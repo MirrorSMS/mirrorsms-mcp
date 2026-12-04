@@ -33,7 +33,7 @@ const INTRO = 'Tools named `mcp__mirrorsms__*` come from the MirrorSMS plugin. T
 
 const NOT_CONNECTED = {
   oauth: ' If no `mcp__mirrorsms__*` tool appears in your tool list, MirrorSMS is not connected yet; ask the user to connect it on the MirrorSMS plugin page in Plugins.',
-  'api-key': ` If no \`mcp__mirrorsms__*\` tool appears in your tool list, MirrorSMS is not connected yet; ask the user to create an API key at https://mirrorsms.com/app#/api and save it as the \`${API_KEY_REF}\` credential, then restart DSH.`,
+  'api-key': ` If no \`mcp__mirrorsms__*\` tool appears in your tool list, MirrorSMS is not connected yet; ask the user to create an API key at https://mirrorsms.com/app#/api and add it to \`~/.dsh/.credentials.yaml\` as \`${API_KEY_REF}: <key>\` in the top-level \`refs:\` section (never under \`records:\`, which stops DSH from starting), then restart DSH.`,
 }
 
 /**
