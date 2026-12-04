@@ -3,16 +3,10 @@
 # n8n requires verified community nodes to be published from GitHub Actions with
 # npm provenance (mandatory since May 1 2026).
 #
-# One-time setup on npmjs.com (OIDC trusted publishing, no secrets needed):
-#   Package settings -> Publish access -> Trusted Publishers -> Add a publisher -> GitHub Actions
-#     Repository owner: zakiso
-#     Repository name:  mirrorsms-mcp
-#     Workflow name:    publish-n8n.yml
-#     Environment:      (leave blank)
-# A brand-new package name cannot have a trusted publisher until it exists on npm. For the
-# very first release either publish once with an NPM_TOKEN secret (granular token, read and
-# write for this package) through this workflow, or create the package first and then add the
-# trusted publisher. Remove the NPM_TOKEN secret after trusted publishing is configured.
+# Trusted publishing (OIDC, no secrets) is configured on npmjs.com for repo zakiso/mirrorsms-mcp
+# and workflow publish-n8n.yml, allowing staged publishing only: this workflow stages the version
+# with provenance, then a maintainer approves it with 2FA
+# (`npm stage list n8n-nodes-mirrorsms`, then `npm stage approve <id>`).
 #
 # Release: bump "version" in n8n/package.json (and CHANGELOG.md), commit, then
 #   git tag n8n-v0.1.0 && git push origin n8n-v0.1.0
@@ -61,11 +55,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint, build and publish with provenance
-        # In GitHub Actions `n8n-node release` runs lint and build, then `npm publish`
-        # with NPM_CONFIG_PROVENANCE=true.
-        run: |
-          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
-          npm run release
+      - name: Lint and build
+        run: npm run lint && npm run build
+
+      - name: Stage on npm with provenance
+        # RELEASE_MODE lets the n8n-node prepublishOnly guard through.
+        run: npm stage publish --provenance --access public
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          RELEASE_MODE: '1'
