@@ -8,11 +8,37 @@
     "source": "github"
   },
   "websiteUrl": "https://mirrorsms.com",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://mirrorsms.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "mirrorsms",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MIRRORSMS_API_KEY",
+          "description": "Read-only MirrorSMS API key (sfk_...), created at https://mirrorsms.com/app#/api",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
     }
   ]
 }

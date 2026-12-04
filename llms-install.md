@@ -1,6 +1,6 @@
 # Installing the MirrorSMS MCP server (for AI agents such as Cline)
 
-MirrorSMS is a **hosted remote MCP server**. There is nothing to clone, build or run.
+MirrorSMS is a **hosted remote MCP server**. There is nothing to clone, build or run (a local stdio bridge is available on npm, see Option C).
 
 - URL: `https://mirrorsms.com/mcp`
 - Transport: Streamable HTTP
@@ -50,6 +50,25 @@ Add the server without headers:
 The client opens a MirrorSMS sign-in page, then a consent page; the user clicks **Allow**. Keeping
 "Allow setting up forwarding" checked also enables the setup tools (`get_setup_status`, `add_phone`,
 `add_email_channel`, `connect_telegram`, `add_webhook_channel`, `update_channel`, `send_test_message`).
+
+## Option C — local stdio server (clients that can't connect to remote servers)
+
+Needs Node.js 18+. Get an API key as in Option A, then:
+
+```json
+{
+  "mcpServers": {
+    "mirrorsms": {
+      "command": "npx",
+      "args": ["-y", "mirrorsms", "mcp"],
+      "env": { "MIRRORSMS_API_KEY": "sfk_REPLACE_WITH_USER_KEY" }
+    }
+  }
+}
+```
+
+The [`mirrorsms`](https://www.npmjs.com/package/mirrorsms) npm package runs a small local server that forwards
+the same read-only tools to `https://mirrorsms.com/mcp`.
 
 ## Check it works
 
