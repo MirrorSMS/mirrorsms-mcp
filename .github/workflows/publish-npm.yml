@@ -1,9 +1,9 @@
 name: Publish mirrorsms to npm
 
 # Push a tag like mirrorsms-v1.0.0 to publish packages/mirrorsms.
-# Uses npm trusted publishing (OIDC): no NPM_TOKEN secret. Configure the trusted
-# publisher on npmjs.com (package settings) for repo zakiso/mirrorsms-mcp and
-# workflow file publish-npm.yml.
+# Uses npm trusted publishing (OIDC): no NPM_TOKEN secret. The trusted publisher on
+# npmjs.com allows only staged publishing, so the version waits for a maintainer to
+# approve it with 2FA (npmjs.com package page, or `npm stage list` / `npm stage approve <id>`).
 on:
   push:
     tags:
@@ -41,4 +41,4 @@ jobs:
 
       - run: npm ci
       - run: npm test
-      - run: npm publish --provenance --access public
+      - run: npm stage publish --provenance --access public
