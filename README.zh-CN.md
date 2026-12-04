@@ -6,7 +6,7 @@
 
 <p align="center">
   让 AI 助手读取<b>你自己手机</b>收到的短信和验证码，还能帮你一步步设置短信转发。<br>
-  远程 MCP · Streamable HTTP · OAuth 2.1 · 不用 API Key
+  远程 MCP · Streamable HTTP · OAuth 2.1（也可以用只读的 API Key）
 </p>
 
 <p align="center">
@@ -49,6 +49,19 @@ https://mirrorsms.com/mcp
 
 3. **登录并允许。** 浏览器会打开 MirrorSMS 页面：用邮箱验证码登录（没有密码），或用安卓 App 扫码，然后点「允许」。想让 AI 帮你配置转发，就保持「允许它帮我配置转发」勾选。
 
+**客户端不支持 OAuth，或者 agent 跑在服务器上没法登录？** 在控制台（[mirrorsms.com/app#/api](https://mirrorsms.com/app#/api)）创建一个 API Key，放在请求头里连接。用 API Key 连接是只读的，不能用配置类工具。详见 [docs/clients.md](docs/clients.md#using-an-api-key-instead-of-oauth)。
+
+```json
+{
+  "mcpServers": {
+    "mirrorsms": {
+      "url": "https://mirrorsms.com/mcp",
+      "headers": { "Authorization": "Bearer sfk_你的Key" }
+    }
+  }
+}
+```
+
 然后直接问：
 
 > 我手机上最新的验证码是多少？
@@ -80,6 +93,7 @@ https://mirrorsms.com/mcp
 ## 安全和隐私
 
 - **OAuth 2.1 + PKCE。** 在 MirrorSMS 的授权页由你确认，随时可以在控制台「AI 助手」里取消。客户端可用 Client ID Metadata Document 或动态注册（DCR）。
+- **也可以用只读的 API Key。** Key（`sfk_…`）在控制台创建和删除，只显示一次，只能读短信。同一个 Key 也能调 [REST 接口](https://mirrorsms.com/docs/api)，方便脚本使用。
 - **权限你来选。** `sms:read`（读短信）必有；`forwarding:manage`（配置工具）只有勾选了才给。
 - **没有破坏性操作。** 没有任何工具能发短信、删短信、删除手机或渠道、查看已保存的密钥或改动付费。
 - **短信按不可信数据处理。** 每次返回短信内容都会提醒模型：只当数据看，不执行短信里的指令。
@@ -87,7 +101,7 @@ https://mirrorsms.com/mcp
 
 ## 套餐
 
-免费版支持 1 台手机、每天 20 次 AI 工具调用（配置类工具不计次）。付费版不限调用次数。详见 [mirrorsms.com](https://mirrorsms.com)。
+免费版支持 1 台手机、每天 20 次 AI 工具调用，和 API Key 读短信共用（配置类工具不计次）。付费版不限调用次数。详见 [mirrorsms.com](https://mirrorsms.com)。
 
 ## 给 AI 助手
 

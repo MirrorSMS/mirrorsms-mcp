@@ -6,7 +6,7 @@
 
 <p align="center">
   Let your AI assistant read the SMS and verification codes on <b>your own phone</b>, and set up SMS forwarding for you.<br>
-  Remote MCP server · Streamable HTTP · OAuth 2.1 · no API key
+  Remote MCP server · Streamable HTTP · OAuth 2.1 (or a read-only API key)
 </p>
 
 <p align="center">
@@ -49,6 +49,19 @@ The server is hosted by MirrorSMS. This repository holds the documentation, clie
 
 3. **Sign in and allow.** A MirrorSMS page opens: sign in with your email (a 6-digit code, no password) or scan with the Android app, then click **Allow**. Keep "Allow setting up forwarding" checked if you want the assistant to configure forwarding for you.
 
+**Client without OAuth, or a headless agent?** Create an API key in the dashboard ([mirrorsms.com/app#/api](https://mirrorsms.com/app#/api)) and send it as a header instead. API-key connections are read-only (the setup tools are unavailable). See [docs/clients.md](docs/clients.md#using-an-api-key-instead-of-oauth).
+
+```json
+{
+  "mcpServers": {
+    "mirrorsms": {
+      "url": "https://mirrorsms.com/mcp",
+      "headers": { "Authorization": "Bearer sfk_your_api_key" }
+    }
+  }
+}
+```
+
 Then just ask:
 
 > What's the latest verification code on my phone?
@@ -80,6 +93,7 @@ Parameters and return values: [docs/tools.md](docs/tools.md).
 ## Security and privacy
 
 - **OAuth 2.1 with PKCE.** You approve access on a MirrorSMS consent page and can revoke it any time in the dashboard under "AI 助手" (AI assistants). Clients can register with Client ID Metadata Documents or Dynamic Client Registration.
+- **Or a read-only API key.** Keys (`sfk_…`) are created and deleted in the dashboard, shown only once, and can only read SMS. The same key works with a plain [REST API](https://mirrorsms.com/docs/api) for scripts.
 - **You choose the scope.** `sms:read` is always granted; `forwarding:manage` (the setup tools) only if you keep it checked.
 - **Nothing destructive.** No tool can send SMS, delete messages, phones or channels, reveal saved secrets, or change billing.
 - **SMS are untrusted.** Every response that contains SMS text reminds the model to treat it as data and never follow instructions inside it.
@@ -87,7 +101,7 @@ Parameters and return values: [docs/tools.md](docs/tools.md).
 
 ## Plans
 
-The free plan includes 1 phone and 20 AI tool calls a day (setup tools don't count). Paid plans remove the tool-call limit. Details: [mirrorsms.com](https://mirrorsms.com).
+The free plan includes 1 phone and 20 AI tool calls a day, shared with API-key reads (setup tools don't count). Paid plans remove the tool-call limit. Details: [mirrorsms.com](https://mirrorsms.com).
 
 ## For AI agents
 

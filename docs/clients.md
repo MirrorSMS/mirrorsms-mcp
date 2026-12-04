@@ -3,7 +3,7 @@
 Server URL: `https://mirrorsms.com/mcp`
 
 - Transport: Streamable HTTP
-- Auth: OAuth 2.1 with PKCE. Your client discovers it automatically from `https://mirrorsms.com/.well-known/oauth-protected-resource/mcp`. There is no API key to paste.
+- Auth: OAuth 2.1 with PKCE. Your client discovers it automatically from `https://mirrorsms.com/.well-known/oauth-protected-resource/mcp`, so there is nothing to paste. Clients without OAuth can [use a read-only API key](#using-an-api-key-instead-of-oauth) instead.
 - Client registration: Client ID Metadata Documents (CIMD) or Dynamic Client Registration (DCR).
 
 The first time your client connects, a MirrorSMS page opens in the browser. Sign in with your email (you get a 6-digit code; there are no passwords) or scan the QR code with the MirrorSMS Android app, then click **允许** (Allow) on the consent page. Keep **允许它帮我配置转发** (Allow setting up forwarding) checked if you want the assistant to set up phones and channels; otherwise it can only read SMS.
@@ -119,6 +119,35 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 }
 ```
 
+## Using an API key instead of OAuth
+
+For clients that don't support OAuth, or agents running on a server or in CI where nobody can open a browser to sign in:
+
+1. In the MirrorSMS dashboard open **API Key** ([mirrorsms.com/app#/api](https://mirrorsms.com/app#/api)) and click **创建 API Key** (Create API Key). The key starts with `sfk_` and is shown only once.
+2. Send it in the `Authorization` header to the same server URL:
+
+```json
+{
+  "mcpServers": {
+    "mirrorsms": {
+      "url": "https://mirrorsms.com/mcp",
+      "headers": { "Authorization": "Bearer sfk_your_api_key" }
+    }
+  }
+}
+```
+
+Claude Code:
+
+```sh
+claude mcp add --transport http mirrorsms https://mirrorsms.com/mcp \
+  --header "Authorization: Bearer sfk_your_api_key"
+```
+
+An API-key connection is **read-only**: `get_latest_code`, `wait_for_sms`, `list_sms`, `list_devices`, `diagnose_sms_delivery` and `get_setup_status` work; the setup tools return a message pointing to the dashboard. Reads count toward the same daily limit as OAuth connections. Keep the key out of public repositories; if it leaks, delete it in the dashboard and it stops working immediately.
+
+The same key also works with a plain REST API for scripts and automation tools: [mirrorsms.com/docs/api](https://mirrorsms.com/docs/api).
+
 ## Clients that only support stdio
 
 Use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) as a bridge. It needs Node.js and opens the sign-in page in your browser on first use:
@@ -136,4 +165,4 @@ Use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) as a bridge. It nee
 
 ## Disconnecting
 
-Remove MirrorSMS in your client, and revoke its access in the MirrorSMS dashboard (https://mirrorsms.com/app) under **AI 助手** (AI assistants).
+Remove MirrorSMS in your client, and revoke its access in the MirrorSMS dashboard (https://mirrorsms.com/app) under **AI 助手** (AI assistants). If you connected with an API key, delete the key under **API Key** instead.
