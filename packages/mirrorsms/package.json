@@ -1,0 +1,62 @@
+{
+  "name": "mirrorsms",
+  "version": "1.0.0",
+  "description": "Read SMS and verification codes forwarded from your phone by MirrorSMS: CLI, JS client and a local stdio MCP server for AI assistants.",
+  "mcpName": "com.mirrorsms/mcp",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mirrorsms": "bin/mirrorsms.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "keywords": [
+    "sms",
+    "otp",
+    "verification-code",
+    "2fa",
+    "mfa",
+    "one-time-password",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "sms-forwarding",
+    "sms-forwarder",
+    "cli",
+    "claude",
+    "ai-agent",
+    "mirrorsms"
+  ],
+  "author": "MirrorSMS <privacy@mirrorsms.com>",
+  "license": "MIT",
+  "homepage": "https://mirrorsms.com/docs/api",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zakiso/mirrorsms-mcp.git",
+    "directory": "packages/mirrorsms"
+  },
+  "bugs": {
+    "url": "https://github.com/zakiso/mirrorsms-mcp/issues"
+  }
+}
