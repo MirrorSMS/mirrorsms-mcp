@@ -1,0 +1,150 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "mirrorsms",
+  "title": "MirrorSMS",
+  "description": "Copy SMS verification codes from your phone, wait for incoming codes, and search text messages synced by MirrorSMS.",
+  "icon": "icon.png",
+  "author": "zakiso",
+  "categories": [
+    "Productivity",
+    "Security",
+    "Communication"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "keywords": [
+    "sms",
+    "otp",
+    "2fa",
+    "verification code",
+    "one-time password",
+    "text message"
+  ],
+  "commands": [
+    {
+      "name": "copy-latest-code",
+      "title": "Copy Latest Code",
+      "subtitle": "MirrorSMS",
+      "description": "Copy the most recent SMS verification code to the clipboard.",
+      "mode": "no-view",
+      "preferences": [
+        {
+          "name": "withinMinutes",
+          "title": "Look Back",
+          "description": "Only consider codes received within this many minutes (1-1440).",
+          "type": "textfield",
+          "required": false,
+          "default": "10",
+          "placeholder": "10"
+        },
+        {
+          "name": "pasteAfterCopy",
+          "label": "Paste into frontmost app",
+          "description": "Paste the code into the frontmost app in addition to copying it.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "wait-for-code",
+      "title": "Wait for Code",
+      "subtitle": "MirrorSMS",
+      "description": "Wait for the next SMS that contains a verification code and copy it.",
+      "mode": "no-view",
+      "preferences": [
+        {
+          "name": "waitMinutes",
+          "title": "Maximum Wait",
+          "description": "How many minutes to wait for a new code before giving up (1-10).",
+          "type": "dropdown",
+          "required": false,
+          "default": "3",
+          "data": [
+            {
+              "title": "1 minute",
+              "value": "1"
+            },
+            {
+              "title": "3 minutes",
+              "value": "3"
+            },
+            {
+              "title": "5 minutes",
+              "value": "5"
+            },
+            {
+              "title": "10 minutes",
+              "value": "10"
+            }
+          ]
+        },
+        {
+          "name": "pasteAfterCopy",
+          "label": "Paste into frontmost app",
+          "description": "Paste the code into the frontmost app in addition to copying it.",
+          "type": "checkbox",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "search-sms",
+      "title": "Search SMS",
+      "subtitle": "MirrorSMS",
+      "description": "Browse and search recent text messages synced from your phone.",
+      "mode": "view"
+    },
+    {
+      "name": "devices",
+      "title": "List Devices",
+      "subtitle": "MirrorSMS",
+      "description": "See the phones connected to your MirrorSMS account and when they last synced.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "API Key",
+      "description": "Read-only API key from the MirrorSMS console (mirrorsms.com/app#/api). Starts with sfk_.",
+      "type": "password",
+      "required": true,
+      "placeholder": "sfk_..."
+    },
+    {
+      "name": "baseUrl",
+      "title": "Base URL",
+      "description": "MirrorSMS server URL. Leave the default unless you self-host or test locally.",
+      "type": "textfield",
+      "required": false,
+      "default": "https://mirrorsms.com",
+      "placeholder": "https://mirrorsms.com"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.15.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.0",
+    "eslint": "^9.39.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
