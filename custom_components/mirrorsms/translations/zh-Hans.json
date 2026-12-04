@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接 MirrorSMS",
+        "description": "在 {api_keys_url} 创建一个只读 API Key，粘贴到下面。",
+        "data": {
+          "api_key": "API Key",
+          "base_url": "服务器地址"
+        },
+        "data_description": {
+          "api_key": "MirrorSMS 只读 API Key，以 sfk_ 开头。",
+          "base_url": "除非你自己部署了服务器，否则保持 {default_url}。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新验证 MirrorSMS",
+        "description": "MirrorSMS API Key 已失效（可能已被删除）。请在 {api_keys_url} 新建一个。",
+        "data": {
+          "api_key": "API Key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "连接失败",
+      "invalid_auth": "API Key 无效",
+      "unknown": "未知错误"
+    },
+    "abort": {
+      "already_configured": "该账户已配置",
+      "reauth_successful": "重新验证成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MirrorSMS 选项",
+        "data": {
+          "scan_interval": "轮询间隔（秒）"
+        },
+        "data_description": {
+          "scan_interval": "多久检查一次新短信。每次检查只读取设备列表；只有来了新短信才会读取短信列表。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_sms": {
+        "name": "最新短信"
+      },
+      "latest_code": {
+        "name": "最新验证码"
+      },
+      "last_seen": {
+        "name": "最后活动"
+      },
+      "message_count": {
+        "name": "已转发短信数"
+      }
+    }
+  }
+}

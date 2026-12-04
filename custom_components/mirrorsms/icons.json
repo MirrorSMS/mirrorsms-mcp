@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "sensor": {
+      "latest_sms": { "default": "mdi:message-text" },
+      "latest_code": { "default": "mdi:form-textbox-password" },
+      "last_seen": { "default": "mdi:cellphone-check" },
+      "message_count": { "default": "mdi:counter" }
+    }
+  }
+}

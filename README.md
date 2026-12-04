@@ -90,6 +90,16 @@ Then just ask:
 
 Parameters and return values: [docs/tools.md](docs/tools.md).
 
+## More integrations
+
+| Integration | Where |
+| --- | --- |
+| Home Assistant (HACS) | Latest SMS / code sensors, a `mirrorsms_sms_received` event for automations. [docs/home-assistant.md](docs/home-assistant.md) |
+| Raycast | Copy the latest code, wait for a code, search SMS. [raycast/](raycast) |
+| Command line & JS | `npx mirrorsms code --wait`, plus a stdio MCP bridge `npx mirrorsms mcp`. [packages/mirrorsms](packages/mirrorsms) |
+
+All of these use a read-only API key from https://mirrorsms.com/app#/api .
+
 ## Security and privacy
 
 - **OAuth 2.1 with PKCE.** You approve access on a MirrorSMS consent page and can revoke it any time in the dashboard under "AI 助手" (AI assistants). Clients can register with Client ID Metadata Documents or Dynamic Client Registration.

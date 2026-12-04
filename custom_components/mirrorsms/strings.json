@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect MirrorSMS",
+        "description": "Create a read-only API key at {api_keys_url} and paste it below.",
+        "data": {
+          "api_key": "API key",
+          "base_url": "Server URL"
+        },
+        "data_description": {
+          "api_key": "Read-only MirrorSMS API key, starts with sfk_.",
+          "base_url": "Leave as {default_url} unless you run your own server."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate MirrorSMS",
+        "description": "The MirrorSMS API key no longer works (it may have been deleted). Create a new one at {api_keys_url}.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid API key",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Account is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MirrorSMS options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "scan_interval": "How often to check for new SMS. Each check reads the device list; the message list is only read when a new SMS has arrived."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_sms": {
+        "name": "Latest SMS"
+      },
+      "latest_code": {
+        "name": "Latest verification code"
+      },
+      "last_seen": {
+        "name": "Last seen"
+      },
+      "message_count": {
+        "name": "Messages forwarded"
+      }
+    }
+  }
+}
