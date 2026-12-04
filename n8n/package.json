@@ -1,0 +1,61 @@
+{
+	"name": "n8n-nodes-mirrorsms",
+	"version": "0.1.0",
+	"description": "n8n nodes for MirrorSMS: read SMS messages and verification codes from your phone, and trigger workflows when a new SMS arrives.",
+	"license": "MIT",
+	"homepage": "https://mirrorsms.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"mirrorsms",
+		"sms",
+		"otp",
+		"verification-code",
+		"2fa"
+	],
+	"author": {
+		"name": "MirrorSMS",
+		"email": "privacy@mirrorsms.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/zakiso/mirrorsms-mcp.git",
+		"directory": "n8n"
+	},
+	"bugs": {
+		"url": "https://github.com/zakiso/mirrorsms-mcp/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/MirrorSmsApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/MirrorSms/MirrorSms.node.js",
+			"dist/nodes/MirrorSmsTrigger/MirrorSmsTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.4.3",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

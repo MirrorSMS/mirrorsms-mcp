@@ -1,0 +1,71 @@
+# Publishes the n8n community node package in n8n/ to npm with a provenance statement.
+#
+# n8n requires verified community nodes to be published from GitHub Actions with
+# npm provenance (mandatory since May 1 2026).
+#
+# One-time setup on npmjs.com (OIDC trusted publishing, no secrets needed):
+#   Package settings -> Publish access -> Trusted Publishers -> Add a publisher -> GitHub Actions
+#     Repository owner: zakiso
+#     Repository name:  mirrorsms-mcp
+#     Workflow name:    publish-n8n.yml
+#     Environment:      (leave blank)
+# A brand-new package name cannot have a trusted publisher until it exists on npm. For the
+# very first release either publish once with an NPM_TOKEN secret (granular token, read and
+# write for this package) through this workflow, or create the package first and then add the
+# trusted publisher. Remove the NPM_TOKEN secret after trusted publishing is configured.
+#
+# Release: bump "version" in n8n/package.json (and CHANGELOG.md), commit, then
+#   git tag n8n-v0.1.0 && git push origin n8n-v0.1.0
+
+name: Publish n8n node
+
+on:
+  push:
+    tags:
+      - 'n8n-v*'
+
+jobs:
+  publish:
+    name: Publish n8n-nodes-mirrorsms to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Required to mint the OIDC token for trusted publishing and the provenance statement.
+      id-token: write
+      contents: read
+
+    defaults:
+      run:
+        working-directory: n8n
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Trusted publishing needs npm 11.5.1 or newer, which ships with Node.js 24.
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+          cache-dependency-path: n8n/package-lock.json
+
+      - name: Check that the tag matches package.json
+        run: |
+          expected="n8n-v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version (expected $expected)"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, build and publish with provenance
+        # In GitHub Actions `n8n-node release` runs lint and build, then `npm publish`
+        # with NPM_CONFIG_PROVENANCE=true.
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

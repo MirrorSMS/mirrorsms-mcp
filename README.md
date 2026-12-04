@@ -95,6 +95,8 @@ Parameters and return values: [docs/tools.md](docs/tools.md).
 | Integration | Where |
 | --- | --- |
 | Home Assistant (HACS) | Latest SMS / code sensors, a `mirrorsms_sms_received` event for automations. [docs/home-assistant.md](docs/home-assistant.md) |
+| n8n | `n8n-nodes-mirrorsms`: get codes, wait for an SMS, and a New SMS trigger. [n8n/](n8n) |
+| Browser extension | Fill the latest code into the page (Chrome, Edge, Firefox). [browser-extension/](browser-extension) |
 | Raycast | Copy the latest code, wait for a code, search SMS. [raycast/](raycast) |
 | Command line & JS | `npx mirrorsms code --wait`, plus a stdio MCP bridge `npx mirrorsms mcp`. [packages/mirrorsms](packages/mirrorsms) |
 
