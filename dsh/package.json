@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-mirrorsms",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MirrorSMS plugin for DeepSeek Harness: read SMS verification codes from your own phone through the hosted MirrorSMS MCP server, connected with OAuth on the Plugins page.",
   "icon": "./icon.svg",
   "type": "module",
