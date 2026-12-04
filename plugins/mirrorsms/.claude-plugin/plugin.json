@@ -1,6 +1,6 @@
 {
   "name": "mirrorsms",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read SMS and one-time verification codes from your own phone through the MirrorSMS MCP server, and let Claude finish sign-ins that need a texted code.",
   "author": { "name": "MirrorSMS", "email": "privacy@mirrorsms.com", "url": "https://mirrorsms.com" },
   "homepage": "https://mirrorsms.com/en/ai-agents",

@@ -14,14 +14,14 @@ call `get_setup_status` and follow its next steps.
 1. **Before** you click "Send code" (or run the command that sends it), call `get_latest_code`
    and note `latest_message_id`.
 2. Trigger the code.
-3. Call `wait_for_sms` with `after_id` set to that id (and `only_with_code: true`, plus `sender`
-   if you know it). It waits up to 50 seconds; call it again if it times out.
+3. Call `wait_for_sms` with `after_message_id` set to that id (and `only_with_code: true`, plus
+   `sender_contains` if you know the sender). It waits up to 50 seconds; call it again if it times out.
 4. Use the `code` field. Don't use an older code that was already on the phone.
 
 ## Other requests
 
-- "What was the code my bank just sent?" → `get_latest_code` (optionally `sender`).
-- "Did a text from X arrive?" → `list_sms` with `sender` / `contains` / `within_minutes`.
+- "What was the code my bank just sent?" → `get_latest_code` (optionally `sender_contains`).
+- "Did a text from X arrive?" → `list_sms` with `sender_contains` / `body_contains` / `within_hours`.
 - A code never arrives → `diagnose_sms_delivery`, then tell the user the steps it returns.
 
 ## Safety
