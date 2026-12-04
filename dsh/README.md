@@ -6,7 +6,7 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plug
 
 What it adds:
 
-- The `mirrorsms` MCP server, registered with DSH's MCP manager. Its tools appear as `mcp__mirrorsms__*` (13 tools: read codes and SMS, diagnose delivery, set up forwarding). See [docs/tools.md](https://github.com/zakiso/mirrorsms-mcp/blob/main/docs/tools.md).
+- The `mirrorsms` MCP server, registered with DSH's MCP manager. Its tools appear as `mcp__mirrorsms__*` (13 tools: read codes and SMS, diagnose delivery, set up forwarding). See [docs/tools.md](https://github.com/MirrorSMS/mirrorsms-mcp/blob/main/docs/tools.md).
 - A short system-prompt section that tells the model how to use the tools safely.
 - The `sms-verification-codes` skill: note the newest message before triggering a code, so the agent never types an old one.
 - On DSH 0.2.3 and later, a **MirrorSMS account** section on the plugin's page in **Plugins**, with OAuth sign-in and sign-out.
@@ -24,7 +24,7 @@ dsh plugin --profile web add dsh-plugin-mirrorsms
 Or from a checkout of this repository:
 
 ```sh
-git clone https://github.com/zakiso/mirrorsms-mcp
+git clone https://github.com/MirrorSMS/mirrorsms-mcp
 dsh plugin --profile web add ./mirrorsms-mcp/dsh
 ```
 

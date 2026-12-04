@@ -29,7 +29,7 @@ grok.com/connectors → add a custom connector → `https://mirrorsms.com/mcp`.
 Install the plugin (the MCP server plus a skill that teaches Claude how to fetch sign-in codes):
 
 ```
-/plugin install mirrorsms --marketplace zakiso/mirrorsms-mcp
+/plugin install mirrorsms --marketplace MirrorSMS/mirrorsms-mcp
 ```
 
 Or add only the server:
@@ -74,7 +74,7 @@ Then run `/mcp` inside Claude Code and choose MirrorSMS to sign in.
 Install this repository as an extension:
 
 ```bash
-gemini extensions install https://github.com/zakiso/mirrorsms-mcp
+gemini extensions install https://github.com/MirrorSMS/mirrorsms-mcp
 ```
 
 Or add the server to `~/.gemini/settings.json`:

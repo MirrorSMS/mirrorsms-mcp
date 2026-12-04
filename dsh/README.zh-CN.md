@@ -6,7 +6,7 @@
 
 插件包含：
 
-- `mirrorsms` MCP 服务，注册到 DSH 的 MCP 管理器，工具名为 `mcp__mirrorsms__*`（13 个工具：读取验证码和短信、排查收不到短信、设置转发），见 [docs/tools.md](https://github.com/zakiso/mirrorsms-mcp/blob/main/docs/tools.md)。
+- `mirrorsms` MCP 服务，注册到 DSH 的 MCP 管理器，工具名为 `mcp__mirrorsms__*`（13 个工具：读取验证码和短信、排查收不到短信、设置转发），见 [docs/tools.md](https://github.com/MirrorSMS/mirrorsms-mcp/blob/main/docs/tools.md)。
 - 一段系统提示，告诉模型怎样安全地使用这些工具。
 - `sms-verification-codes` 技能：触发验证码之前先记下最新一条短信，避免填成旧验证码。
 - DSH 0.2.3 及以上：**插件**页面里的 **MirrorSMS 账号** 区块，可以 OAuth 登录和退出。
@@ -24,7 +24,7 @@ dsh plugin --profile web add dsh-plugin-mirrorsms
 或者从本仓库安装：
 
 ```sh
-git clone https://github.com/zakiso/mirrorsms-mcp
+git clone https://github.com/MirrorSMS/mirrorsms-mcp
 dsh plugin --profile web add ./mirrorsms-mcp/dsh
 ```
 

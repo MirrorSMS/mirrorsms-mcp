@@ -6,12 +6,12 @@
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://github.com/zakiso/mirrorsms-mcp/tree/main/n8n#credentials"
+				"url": "https://github.com/MirrorSMS/mirrorsms-mcp/tree/main/n8n#credentials"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://github.com/zakiso/mirrorsms-mcp/tree/main/n8n#readme"
+				"url": "https://github.com/MirrorSMS/mirrorsms-mcp/tree/main/n8n#readme"
 			}
 		]
 	}

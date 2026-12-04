@@ -3,7 +3,7 @@
 # n8n requires verified community nodes to be published from GitHub Actions with
 # npm provenance (mandatory since May 1 2026).
 #
-# Trusted publishing (OIDC, no secrets) is configured on npmjs.com for repo zakiso/mirrorsms-mcp
+# Trusted publishing (OIDC, no secrets) is configured on npmjs.com for repo MirrorSMS/mirrorsms-mcp
 # and workflow publish-n8n.yml, allowing staged publishing only: this workflow stages the version
 # with provenance, then a maintainer approves it with 2FA
 # (`npm stage list n8n-nodes-mirrorsms`, then `npm stage approve <id>`).

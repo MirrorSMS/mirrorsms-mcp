@@ -46,9 +46,9 @@
   "homepage": "https://mirrorsms.com/en/ai-agents",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zakiso/mirrorsms-mcp.git",
+    "url": "git+https://github.com/MirrorSMS/mirrorsms-mcp.git",
     "directory": "dsh"
   },
-  "bugs": "https://github.com/zakiso/mirrorsms-mcp/issues",
+  "bugs": "https://github.com/MirrorSMS/mirrorsms-mcp/issues",
   "license": "MIT"
 }
