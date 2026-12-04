@@ -98,9 +98,10 @@ Parameters and return values: [docs/tools.md](docs/tools.md).
 | n8n | `n8n-nodes-mirrorsms`: get codes, wait for an SMS, and a New SMS trigger. [n8n/](n8n) |
 | Browser extension | Fill the latest code into the page (Chrome, Edge, Firefox). [browser-extension/](browser-extension) |
 | Raycast | Copy the latest code, wait for a code, search SMS. [raycast/](raycast) |
+| DeepSeek Harness | `dsh-plugin-mirrorsms`: the MCP server with OAuth on the Plugins page (or an API key), plus a verification-code skill. [dsh/](dsh) |
 | Command line & JS | `npx mirrorsms code --wait`, plus a stdio MCP bridge `npx mirrorsms mcp`. [packages/mirrorsms](packages/mirrorsms) |
 
-All of these use a read-only API key from https://mirrorsms.com/app#/api .
+All of these use a read-only API key from https://mirrorsms.com/app#/api (the DeepSeek Harness plugin can also sign in with OAuth).
 
 ## Security and privacy
 

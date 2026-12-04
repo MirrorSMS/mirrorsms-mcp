@@ -1,0 +1,54 @@
+{
+  "name": "dsh-plugin-mirrorsms",
+  "version": "0.1.0",
+  "description": "MirrorSMS plugin for DeepSeek Harness: read SMS verification codes from your own phone through the hosted MirrorSMS MCP server, connected with OAuth on the Plugins page.",
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "src",
+    "locale",
+    "dsh-skills",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.0 <0.3.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "sms",
+    "otp",
+    "verification-code",
+    "2fa",
+    "mirrorsms"
+  ],
+  "homepage": "https://mirrorsms.com/en/ai-agents",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zakiso/mirrorsms-mcp.git",
+    "directory": "dsh"
+  },
+  "bugs": "https://github.com/zakiso/mirrorsms-mcp/issues",
+  "license": "MIT"
+}

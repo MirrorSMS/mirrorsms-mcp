@@ -1,0 +1,43 @@
+name: Publish dsh-plugin-mirrorsms to npm
+
+# Push a tag like dsh-plugin-mirrorsms-v0.1.0 to publish dsh/.
+# Uses npm trusted publishing (OIDC): no NPM_TOKEN secret. The trusted publisher on
+# npmjs.com allows only staged publishing, so the version waits for a maintainer to
+# approve it with 2FA (npmjs.com package page, or `npm stage list` / `npm stage approve <id>`).
+on:
+  push:
+    tags:
+      - 'dsh-plugin-mirrorsms-v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@latest
+
+      - name: Check tag matches package.json version
+        run: |
+          TAG="${GITHUB_REF_NAME#dsh-plugin-mirrorsms-v}"
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION" >&2
+            exit 1
+          fi
+
+      - run: npm test
+      - run: npm stage publish --provenance --access public

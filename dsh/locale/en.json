@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MirrorSMS",
+    "description": "Read SMS verification codes from your own phone in conversations.",
+    "detail": "docs/DETAIL.md"
+  }
+}

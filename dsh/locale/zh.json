@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MirrorSMS 短信转发",
+    "description": "在对话中读取自己手机收到的短信验证码。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

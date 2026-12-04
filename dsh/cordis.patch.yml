@@ -1,0 +1,15 @@
+# The MirrorSMS connector: registers the hosted MirrorSMS MCP server with the
+# Host's shared MCP manager (OAuth on the Plugins page), and a skill provider
+# that serves this package's `dsh-skills/` directory.
+- insert:
+    - id: mirrorsms
+      name: dsh-plugin-mirrorsms
+
+    - id: mirrorsms-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: mirrorsms
+        includeDefaultRoots: false
+        watch: false
+        customSkillDirs:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:url').fileURLToPath(baseUrl)), 'dsh-skills')
