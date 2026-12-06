@@ -51,6 +51,8 @@ https://mirrorsms.com/mcp
 
 **客户端不支持 OAuth，或者 agent 跑在服务器上没法登录？** 在控制台（[mirrorsms.com/app#/api](https://mirrorsms.com/app#/api)）创建一个 API Key，放在请求头里连接。用 API Key 连接是只读的，不能用配置类工具。详见 [docs/clients.md](docs/clients.md#using-an-api-key-instead-of-oauth)。
 
+**不想接 MCP？** 用 Agent Skill：[skills/mirrorsms-sms](skills/mirrorsms-sms)（SKILL.md + 一个 bash/curl 脚本），适用于 Claude Code、Codex、OpenClaw 等能加载 skill 的 agent，同样用只读 API Key。安装：`npx skills add MirrorSMS/mirrorsms-mcp --skill mirrorsms-sms`，或者把这个文件夹复制到 skill 目录。
+
 ```json
 {
   "mcpServers": {

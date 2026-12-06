@@ -99,6 +99,7 @@ Parameters and return values: [docs/tools.md](docs/tools.md).
 | Browser extension | Fill the latest code into the page (Chrome, Edge, Firefox). [browser-extension/](browser-extension) |
 | Raycast | Copy the latest code, wait for a code, search SMS. [raycast/](raycast) |
 | DeepSeek Harness | `dsh-plugin-mirrorsms`: the MCP server with OAuth on the Plugins page (or an API key), plus a verification-code skill. [dsh/](dsh) |
+| Agent Skill | `mirrorsms-sms`: a standalone skill (SKILL.md + a bash/curl script) for Claude Code, Codex, OpenClaw and other agents that load skills. No MCP needed. `npx skills add MirrorSMS/mirrorsms-mcp --skill mirrorsms-sms` or copy [skills/mirrorsms-sms](skills/mirrorsms-sms) into your skills folder. |
 | Command line & JS | `npx mirrorsms code --wait`, plus a stdio MCP bridge `npx mirrorsms mcp`. [packages/mirrorsms](packages/mirrorsms) |
 
 All of these use a read-only API key from https://mirrorsms.com/app#/api (the DeepSeek Harness plugin can also sign in with OAuth).
