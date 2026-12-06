@@ -6,6 +6,23 @@ metadata:
   author: MirrorSMS
   homepage: https://mirrorsms.com/en/ai-agents
   version: "1.0.0"
+  openclaw:
+    homepage: https://mirrorsms.com/en/ai-agents
+    requires:
+      bins:
+        - bash
+        - curl
+    primaryEnv: MIRRORSMS_API_KEY
+    envVars:
+      - name: MIRRORSMS_API_KEY
+        required: false
+        description: Read-only MirrorSMS API key (sfk_...). Optional if the key is saved as the first line of ~/.config/mirrorsms/api_key instead.
+      - name: MIRRORSMS_BASE_URL
+        required: false
+        description: Override the API base URL (default https://mirrorsms.com). For testing only.
+      - name: XDG_CONFIG_HOME
+        required: false
+        description: Standard config directory; the key file is looked up at $XDG_CONFIG_HOME/mirrorsms/api_key (default ~/.config).
 ---
 
 # Read your phone's SMS with MirrorSMS
